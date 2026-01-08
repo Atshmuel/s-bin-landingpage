@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-Bin | ניהול פסולת חכם</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap');
+        body {
+            font-family: 'Assistant', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.15), rgba(17, 24, 39, 1));
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="bg-emerald-500 p-2 rounded-lg">
+                        <i class="fas fa-trash-alt text-gray-900 text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-emerald-400 to-teal-300 text-transparent bg-clip-text">S-Bin</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                    <a href="#home" class="hover:text-emerald-400 transition-colors">בית</a>
+                    <a href="#problem" class="hover:text-emerald-400 transition-colors">פתרון</a>
+                    <a href="#target" class="hover:text-emerald-400 transition-colors">קהל יעד</a>
+                    <a href="#pricing" class="hover:text-emerald-400 transition-colors">תמחור</a>
+                    <button onclick="window.location.href='mailto:smartbinsproject@gmail.com?subject=בקשה לכניסה למערכת S-Bin'" class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2 rounded-full font-bold transition-all shadow-lg shadow-emerald-900/20">
+                        כניסה למערכת
+                    </button>
+                </div>
+
+                <div class="md:hidden">
+                    <button onclick="toggleMenu()" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 border-b border-gray-700 px-4 py-4 space-y-4">
+            <a href="#home" class="block hover:text-emerald-400" onclick="toggleMenu()">בית</a>
+            <a href="#problem" class="block hover:text-emerald-400" onclick="toggleMenu()">פתרון</a>
+            <a href="#target" class="block hover:text-emerald-400" onclick="toggleMenu()">קהל יעד</a>
+            <a href="#pricing" class="block hover:text-emerald-400" onclick="toggleMenu()">תמחור</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-40 pb-20 hero-gradient overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center">
+            <div class="w-full lg:w-1/2 text-center lg:text-right z-10">
+                <div class="inline-flex items-center px-4 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-sm mb-6">
+                    <span class="flex h-2 w-2 rounded-full bg-emerald-400 ml-2 animate-pulse"></span>
+                    טכנולוגיית IoT לניהול ערים חכמות
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6">
+                    הפח שלכם <br>
+                    <span class="text-emerald-500">עכשיו חכם יותר.</span>
+                </h1>
+                <p class="text-xl text-gray-400 mb-10 max-w-xl mx-auto lg:mx-0">
+                    מערכת S-Bin מבצעת ניטור רציף של רמת המילוי בפחים, מייעלת את מסלולי הפינוי וחוסכת עד 30% מעלויות התפעול.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <button onclick="window.location.href='mailto:smartbinsproject@gmail.com?subject=תיאום הדגמה למערכת S-Bin'" class="bg-emerald-600 hover:bg-emerald-500 text-white px-10 py-4 rounded-xl text-lg font-bold transition-all shadow-xl shadow-emerald-900/40 flex items-center justify-center">
+                        תיאום הדגמה
+                        <i class="fas fa-arrow-left mr-3"></i>
+                    </button>
+                    <button onclick="window.open('https://github.com/atshmuel/finalProject', '_blank')" class="bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 px-10 py-4 rounded-xl text-lg font-medium transition-all">
+                        צפה בתיק הפרויקט
+                    </button>
+                </div>
+            </div>
+            
+            <div class="w-full lg:w-1/2 mt-16 lg:mt-0 relative">
+                <div class="bg-gray-800 rounded-2xl border border-gray-700 p-4 shadow-2xl transform lg:rotate-0 hover:rotate-0 transition-transform duration-500">
+                    <div class="bg-gray-900 rounded-lg overflow-hidden aspect-video flex items-center justify-center relative">
+                        <!-- Dashboard Mockup Placeholder -->
+                        <!-- <div class="text-center">
+                            <i class="fas fa-chart-line text-6xl text-emerald-500/20 mb-4"></i>
+                            <p class="text-gray-500 italic">תצוגת דשבורד חכם</p>
+                        </div> -->
+                        <video autoplay loop muted class="w-full h-full object-cover">
+                            <source src="video1.mp4" type="video/mp4">
+                        <!-- Floating Card -->
+                        <!-- <div class="absolute bottom-6 right-6 glass p-4 rounded-xl border border-gray-600 shadow-2xl w-56 animate-bounce-slow">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs text-gray-400">פח יער לביא #4</span>
+                                <span class="text-red-500 font-bold text-xs">מלא!</span>
+                            </div>
+                            <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                                <div class="bg-red-500 h-full w-[92%]"></div>
+                            </div>
+                            <p class="text-[10px] text-gray-500 mt-2">פינוי מומלץ: ב-30 הדקות הקרובות</p>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Solution -->
+    <section id="problem" class="py-24 bg-gray-800/40">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-8">למה צריך את S-Bin?</h2>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="text-red-500 text-xl"><i class="fas fa-times-circle"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white">בזבוז משאבים</h4>
+                                <p class="text-gray-400 text-sm">משאיות פינוי נוסעות למקומות שבהם הפחים ריקים.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-red-500 text-xl"><i class="fas fa-times-circle"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white">מפגעים תברואתיים</h4>
+                                <p class="text-gray-400 text-sm">פחים גדושים יוצרים ריחות רעים ומשיכת חיות בר.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-red-500 text-xl"><i class="fas fa-times-circle"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white">זיהום סביבתי</h4>
+                                <p class="text-gray-400 text-sm">נסיעות מיותרות של רכבי דיזל כבדים פולטות CO2 מיותר.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-10 rounded-3xl border border-emerald-500/20 shadow-2xl">
+                    <h2 class="text-3xl font-bold text-emerald-400 mb-6 text-center">הפתרון שלנו</h2>
+                    <p class="text-gray-300 text-center mb-8 italic">"המערכת שתהפוך את ניהול הפסולת שלכם לאוטומטי ומבוסס נתונים"</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-800/50 p-5 rounded-xl border border-gray-700 text-center">
+                            <i class="fas fa-leaf text-emerald-400 mb-2"></i>
+                            <p class="text-xs text-gray-400">ירוק יותר</p>
+                        </div>
+                        <div class="bg-gray-800/50 p-5 rounded-xl border border-gray-700 text-center">
+                            <i class="fas fa-coins text-yellow-400 mb-2"></i>
+                            <p class="text-xs text-gray-400">חיסכון בעלויות</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section id="target" class="py-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-center text-4xl font-bold mb-16 text-white">קהלי יעד מרכזיים</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- KKL -->
+                <div class="bg-gray-800/50 p-8 rounded-2xl border border-emerald-500/20 hover:border-emerald-500 transition-all group">
+                    <div class="w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-tree text-emerald-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">קק"ל ורשות הטבע והגנים</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">אידיאלי לפארקים מרוחקים. חיסכון בנסיעות "סרק" ליערות רחוקים שבהם הפחים עדיין ריקים.</p>
+                </div>
+                <!-- Municipalities -->
+                <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 hover:border-blue-500 transition-all group">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-city text-blue-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">עיריות ומועצות</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">שיפור השירות לתושב ומניעת תלונות במוקד 106 על פחים מלאים ברחובות העיר.</p>
+                </div>
+                <!-- Business Centers -->
+                <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 hover:border-purple-500 transition-all group">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-building text-purple-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">מרכזי קניות וקמפוסים</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">ניהול פנימי יעיל של צוותי הניקיון בתוך מתחמים גדולים וסגורים.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-24 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-center text-4xl font-bold mb-4 text-white">מסלולים ותמחור</h2>
+            <p class="text-center text-gray-400 mb-16">החזר השקעה מהיר בזכות התייעלות לוגיסטית</p>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 flex flex-col">
+                    <h3 class="text-xl font-bold mb-4">מסלול פיילוט</h3>
+                    <div class="text-3xl font-bold text-emerald-400 mb-6">₪1,500 <span class="text-sm text-gray-500">/ חד פעמי</span></div>
+                    <ul class="space-y-3 mb-8 flex-grow text-gray-300 text-sm">
+                        <li><i class="fas fa-check text-emerald-500 ml-2"></i> עד 10 חיישנים חכמים</li>
+                        <li><i class="fas fa-check text-emerald-500 ml-2"></i> גישה מלאה לדשבורד</li>
+                        <li><i class="fas fa-check text-emerald-500 ml-2"></i> התקנה עצמית פשוטה</li>
+                    </ul>
+                    <button onclick="window.location.href='mailto:smartbinsproject@gmail.com?subject=בקשה למסלול פיילוט S-Bin'" class="w-full py-3 rounded-xl border border-emerald-500 text-emerald-500 font-bold hover:bg-emerald-500/10 transition-all">בחר מסלול</button>
+                </div>
+                <!-- Pro -->
+                <div class="bg-gray-800 p-8 rounded-2xl border-2 border-emerald-500 flex flex-col relative transform scale-105 shadow-2xl">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-emerald-500 text-gray-900 text-xs font-bold px-4 py-1 rounded-full">הכי פופולרי</div>
+                    <h3 class="text-xl font-bold mb-4">רשויות וקק"ל</h3>
+                    <div class="text-3xl font-bold text-emerald-400 mb-6">₪45 <span class="text-sm text-gray-500">/ לחודש לפח</span></div>
+                    <ul class="space-y-3 mb-8 flex-grow text-gray-300 text-sm">
+                        <li><i class="fas fa-check text-emerald-500 ml-2"></i> מודל ליסינג - הכל כלול</li>
+                        <li><i class="fas fa-check text-emerald-500 ml-2"></i> שירות ותחזוקת שטח</li>
+                        <li><i class="fas fa-check text-emerald-500 ml-2"></i> אופטימיזציה של מסלולים</li>
+                        <li><i class="fas fa-check text-emerald-500 ml-2"></i> ממשק מנהלים מתקדם</li>
+                    </ul>
+                    <button onclick="window.location.href='mailto:smartbinsproject@gmail.com?subject=בקשה להצעת מחיר מותאמת למוסדות - S-Bin'" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-500 transition-all">צור קשר להצעת מחיר</button>
+                </div>
+                <!-- Enterprise -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 flex flex-col">
+                    <h3 class="text-xl font-bold mb-4">Enterprise</h3>
+                    <div class="text-3xl font-bold text-emerald-400 mb-6">מותאם אישית</div>
+                    <ul class="space-y-3 mb-8 flex-grow text-gray-300 text-sm">
+                        <li><i class="fas fa-check text-emerald-500 ml-2"></i> אינטגרציה מלאה ל-GIS</li>
+                        <li><i class="fas fa-check text-emerald-500 ml-2"></i> פיתוח פיצ'רים ייחודיים</li>
+                        <li><i class="fas fa-check text-emerald-500 ml-2"></i> תמיכה טכנית 24/7</li>
+                    </ul>
+                    <button onclick="window.location.href='mailto:smartbinsproject@gmail.com?subject=בקשה לייעוץ פתרון Enterprise - S-Bin'" class="w-full py-3 rounded-xl border border-gray-600 text-gray-400 font-bold hover:bg-gray-700 transition-all">דבר עם מומחה</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-12 text-center md:text-right">
+            <div>
+                <div class="flex items-center gap-2 mb-6 justify-center md:justify-start">
+                    <div class="bg-emerald-500 p-1 rounded">
+                        <i class="fas fa-trash-alt text-gray-900"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white uppercase tracking-wider">S-Bin</span>
+                </div>
+                <p class="text-gray-500 text-sm">טכנולוגיית IoT לניהול פסולת חכם ובר קיימא. מובילים את עתיד הערים החכמות בישראל.</p>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-6">הצוות שלנו</h4>
+                <div class="space-y-4">
+                    <a href="https://github.com/atshmuel" target="_blank" class="flex items-center gap-3 justify-center md:justify-start text-gray-400 hover:text-emerald-400 transition-colors">
+                        <i class="fab fa-github"></i>
+                        <span>שמואל עטר</span>
+                    </a>
+                    <a href="https://github.com/AdvaOhana" target="_blank" class="flex items-center gap-3 justify-center md:justify-start text-gray-400 hover:text-emerald-400 transition-colors">
+                        <i class="fab fa-github"></i>
+                        <span>אדווה אוחנה</span>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-6">יצירת קשר</h4>
+                <button onclick="window.location.href='mailto:smartbinsproject@gmail.com'" class="text-gray-400 hover:text-emerald-400 transition-colors">
+                    smartbinsproject@gmail.com
+                </button>
+            </div>
+        </div>
+        <div class="text-center mt-12 text-gray-600 text-xs">
+            &copy; 2025 S-Bin Project. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.onscroll = function() {
+            const nav = document.getElementById('navbar');
+            if (window.pageYOffset > 50) {
+                nav.classList.add('glass', 'shadow-2xl', 'border-b', 'border-emerald-900/30');
+                nav.classList.remove('py-4');
+                nav.classList.add('py-2');
+            } else {
+                nav.classList.remove('glass', 'shadow-2xl', 'border-b', 'border-emerald-900/30');
+                nav.classList.remove('py-2');
+                nav.classList.add('py-4');
+            }
+        };
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
